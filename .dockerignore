@@ -1,0 +1,6 @@
+*
+!*.py
+!requirements.txt
+!browser/
+!browser/*.js
+!browser/manifest.json

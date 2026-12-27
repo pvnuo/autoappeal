@@ -1,0 +1,22 @@
+services:
+  - type: worker
+    name: appeal-desk
+    runtime: docker
+    plan: starter
+    numInstances: 1
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    autoDeployTrigger: "off"
+    disk:
+      name: appeal-data
+      mountPath: /data
+      sizeGB: 1
+    envVars:
+      - key: BOT_TOKEN
+        sync: false
+      - key: OWNER_IDS
+        sync: false
+      - key: KEEP_DAYS
+        value: "14"
+      - key: CHECK_SECONDS
+        value: "600"
